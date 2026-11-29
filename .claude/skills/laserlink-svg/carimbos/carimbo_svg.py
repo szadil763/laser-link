@@ -57,11 +57,11 @@ def amostra(path_d, n=24):
     subs = []
     for sp in p.as_subpaths():
         pts = []
-        for seg in Path(sp):
-            if seg.__class__.__name__ == 'Move':
-                continue
+        segs = [sg for sg in Path(sp) if sg.__class__.__name__ != 'Move']
+        for k, seg in enumerate(segs):
             t = np.linspace(0, 1, n if seg.__class__.__name__ != 'Line' else 2)
-            for u in t[:-1] if pts else t:
+            ultimo = k == len(segs) - 1
+            for u in (t if (ultimo or not pts) else t[:-1]) if not (pts and not ultimo) else t[:-1]:
                 q = seg.point(u)
                 pts.append((q.x, q.y))
         if len(pts) >= 2:
