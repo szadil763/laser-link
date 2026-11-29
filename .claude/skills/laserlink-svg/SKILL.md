@@ -113,7 +113,9 @@ Sempre termine dizendo o tamanho final, as operações (o que corta, o que grava
 
 **REGRA Nº 1: pedido de cliente é seguido EXATAMENTE como veio no código.** Mesmas linhas de texto (até 3 por carimbo), letra, ícone, lado, moldura, quantidade, modelo de caixa e nome na caixa. Se algo **não puder ser cumprido** (estojo para quantidade diferente de 2, 4 ou 6, ícone ou letra inexistente, caractere que a fonte não tem, letra pequena demais, texto que não cabe, ambiguidade), **PARE e consulte o Adilson ANTES de gerar ou publicar**: diga o que não dá e as opções. Nunca troque em silêncio por algo parecido. São pedidos de clientes reais.
 
-**Medida do carimbo: 35 × 16 mm** (largura × altura). O **contorno vermelho de corte também é 35 × 16 mm**, sem margem extra (39 × 20 ficava justo demais na máquina de carimbo). Confira no arquivo antes de entregar (`<rect>` vermelho 35 × 16) e diga na entrega.
+**Medida do carimbo: 35 × 13 mm** (largura × altura). O **contorno vermelho de corte também é 35 × 13 mm**, sem margem extra. A máquina de carimbo tem abertura de 30 × 16: 16 mm de altura não entrava, 13 mm entra com folga (39 × 20 e depois 35 × 16 ficaram justos/não entraram). Confira no arquivo antes de entregar (`<rect>` vermelho 35 × 13) e diga na entrega.
+
+**GERADOR DOS CARIMBOS (no repositório):** `.claude/skills/laserlink-svg/carimbos/carimbo_svg.py` (com `fontes/` e `editor-carimbo.html`, de onde vêm os ícones). Uso: `python3 carimbo_svg.py "SAP1:..." --saida /tmp/pedido` (padrão 35 × 13, reforçado, negativo/espelhado, material borracha carimbo; `--altura` e `--sem-reforco` só a pedido). Imprime letra, traço e menor vão de cada linha; informe na entrega. A linha de data fica centralizada entre as outras duas, com o sublinhado a pelo menos 0,4 mm das letras.
 
 **REGRA: linhas sempre as mais grossas possíveis, e a PRIORIDADE É DAS LETRAS.** Cliente reclamou de linha fina no carimbo. O gerador (`gerar_pedido.py`) já sai assim e deve ser usado sempre: o ícone encolhe (até 6,5 mm), margem de 0,6 mm, vão ícone-texto de 0,8 mm e passo de linha de 0,95, para o texto ficar o maior possível, e o texto é engordado ao máximo que mantém **vão mínimo de 0,15 mm entre letras** (`GAP_MIN`), sem fechar letras nem miolos (letras ~4,2 mm, traço ~0,42 a 0,48 mm no pedido da Lilian). Se faltar espaço, quem cede é o ícone, nunca a letra. Nunca use `--sem-reforco` sem o Adilson pedir. Antes de entregar, confira nas provas que nenhuma letra emendou e informe o tamanho da letra, o traço e o menor vão. O limite físico é o vão entre letras. Quando ele gravar a folha `gerar_teste_linhas.py` e passar o resultado, ajuste `GAP_MIN` pelo medido.
 
@@ -132,7 +134,7 @@ python3 gerar_pedido.py "SAP1:..." --saida /tmp/pedido [--titulo "Nome do client
 
 Saídas:
 - `caixa-carimbos-N.svg` (pedido `b:"aberta"`) ou `estojo-carimbos-N.svg` (pedido `b:"estojo"`, caixa FECHADA com tampa deslizante, **todas as peças em UM arquivo, na mesma mesa**; nunca separar em folhas que abrem em mesas diferentes). O estojo leva folga nos encaixes (rasgos de 3,3 mm, dedos com 0,15 mm de folga por lado; rode `teste_estojo.py N` antes de publicar), **aba de puxar** na tampa com 2 peças `puxador` coladas em cima e embaixo dela (ressalto de 9 mm) e 2 **guias laterais** coladas por fora das laterais, cobrindo o rasgo da tampa (a tampa corre reta, sem entortar). Na entrega, diga a ordem de montagem dessas peças.: MDF 3 mm para N carimbos, com o ícone e as frases do pedido gravados na frente e o título atrás. Mesa 300×400, `data-laserlink="mesa"`.
-- `carimbos-N.svg`: folha dos carimbos 35 × 16 mm **negativados e espelhados**. O laser queima o material em volta e deixa só a arte. Preto (gravar preenchido) = fundo espelhado dentro da peça de 35 × 16 mm; vermelho (cortar) = contorno de 35 × 16 mm de cada carimbo.
+- `carimbos-N.svg`: folha dos carimbos 35 × 13 mm **negativados e espelhados**. O laser queima o material em volta e deixa só a arte. Preto (gravar preenchido) = fundo espelhado dentro da peça de 35 × 13 mm; vermelho (cortar) = contorno de 35 × 13 mm de cada carimbo.
 - `prova-N.png`: prova em leitura normal para o cliente confirmar. Envie ao usuário.
 
 Os arquivos já saem com **um caminho fechado por contorno** (`vetores.py`): o LaserLink lê cada `<path>` como uma linha só, então subcaminhos grudados criam traços falsos e perdem o fechamento.
@@ -143,7 +145,7 @@ Fluxo:
 3. **Confira o resultado contra o código decodificado** e diga isso na entrega.
 4. Confira cada arquivo com `node scripts/conferir-svg.mjs arquivo.svg --area 300x400` ("Pronto para o LaserLink").
 5. Publique os dois com `publicar-projeto.mjs` e mande as provas.
-6. Diga só as suposições que o pedido não define (título quando não há nome, contorno vermelho de 35 × 16 mm).
+6. Diga só as suposições que o pedido não define (título quando não há nome, contorno vermelho de 35 × 13 mm).
 
 Ícones são originais da Sapienza: nunca copie personagens de terceiros.
 
