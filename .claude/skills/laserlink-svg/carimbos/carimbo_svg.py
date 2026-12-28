@@ -21,6 +21,8 @@ from shapely import affinity
 from svgelements import SVG, Path, Shape
 import numpy as np
 
+from vetores import sem_miolo
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 W, H = 35.0, 13.0
 PAD, ICONE_MAX, COMP, LINHA_K, GAP_ICONE = 0.6, 6.5, 0.2, 0.90, 0.8   # modo reforcado
@@ -247,7 +249,7 @@ def decodificar(cod):
 
 
 def folha_mesa(pecas, titulo='Carimbos'):
-    """Mesa 300x400: cada peca = retangulo preto (fundo) XOR arte espelhada (par-impar); contorno vermelho 35 x H."""
+    """Mesa 300x400: cada peca = fundo preto menos a arte espelhada, em pecas sem miolo; contorno vermelho 35 x H."""
     cols = int((300 - 10) // (W + 4))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="300mm" height="400mm" viewBox="0 0 300 400" '
            f'data-laserlink="mesa" data-laserlink-material="{MATERIAL}">',
@@ -257,9 +259,8 @@ def folha_mesa(pecas, titulo='Carimbos'):
         ox, oy = 5 + (n % cols) * (W + 4), 5 + (n // cols) * (H + 4)
         esp = affinity.scale(g, -1, 1, origin=(W / 2, H / 2))
         esp = affinity.translate(esp, ox, oy)
-        out.append(f'<path fill="#000000" stroke="none" d="M{ox:.3f} {oy:.3f} L{ox:.3f} {oy + H:.3f} L{ox + W:.3f} {oy + H:.3f} L{ox + W:.3f} {oy:.3f} Z"/>')
-        for c in aneis(esp):
-            out.append('<path fill="#000000" stroke="none" d="M' + ' L'.join(f'{x:.3f} {y:.3f}' for x, y in c) + ' Z"/>')
+        for q in sem_miolo(box(ox, oy, ox + W, oy + H).difference(esp)):
+            out.append(f'<path fill="#000000" stroke="none" d="{para_path(q)}"/>')
         reds.append(f'<rect x="{ox:.2f}" y="{oy:.2f}" width="{W:g}" height="{H:g}" rx="1" fill="none" stroke="#ff0000" stroke-width="0.2"/>')
     return '\n'.join(out + reds + ['</svg>']) + '\n'
 

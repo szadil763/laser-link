@@ -145,7 +145,9 @@ Saídas:
 - `carimbos-N.svg`: folha dos carimbos 35 × 13 mm **negativados e espelhados**. O laser queima o material em volta e deixa só a arte. Preto (gravar preenchido) = fundo espelhado dentro da peça de 35 × 13 mm; vermelho (cortar) = contorno de 35 × 13 mm de cada carimbo.
 - `prova-N.png`: prova em leitura normal para o cliente confirmar. Envie ao usuário.
 
-Os arquivos já saem com **um caminho fechado por contorno** (`vetores.py`): o LaserLink lê cada `<path>` como uma linha só, então subcaminhos grudados criam traços falsos e perdem o fechamento.
+Os arquivos já saem com **um caminho fechado por forma e sem miolo** (`vetores.py`): o LaserLink lê cada `<path>` como uma linha só e pinta cada contorno por inteiro, então letras e anéis com furo são divididos em peças sem furo. A área gravada não muda.
+
+Os ícones vêm de `editor-carimbo.html` (62, iguais aos do site em 28/12/2026). Se um pedido trouxer ícone desconhecido, copie o desenho do objeto `ICONES` de `carimbos/monte/index.html` do repositório `sapienza-site`.
 
 Fluxo:
 1. Decodifique o código e liste o pedido (linhas, letra, ícone, lado, moldura, caixa). Rode `gerar_pedido.py`. Se ele parar, consulte o Adilson.

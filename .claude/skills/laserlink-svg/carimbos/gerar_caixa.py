@@ -19,7 +19,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 from logo_sapienza import BOLD, abrir_fonte, largura_selo, letras, selo, simbolo
-from vetores import separar_caminhos
+from vetores import sem_miolo, separar_caminhos
 
 # ----------------------------------------------------------------- parametros
 T = 3.0                    # espessura do MDF
@@ -289,7 +289,7 @@ def build(pieces, place, out, titulo):
                 continue
             if not g.buffer(0.01).contains(e):
                 raise SystemExit(f"Gravacao sai para fora da peca {k}. Nada foi gravado.")
-            fill.append(f'<path d="{geom_path(e, tf)}" fill="#000000" stroke="none" fill-rule="evenodd"/>')
+            fill += [f'<path d="{geom_path(q, tf)}" fill="#000000" stroke="none"/>' for q in sem_miolo(e)]
         for cx, cy, r in lines:
             pts = [tf(cx + r * math.cos(math.pi * i / 90), cy + r * math.sin(math.pi * i / 90)) for i in range(91)]
             line.append('<path d="M' + " L".join(f"{x:.3f},{y:.3f}" for x, y in pts) + '" fill="none" stroke="#0000ff" stroke-width="0.2"/>')
