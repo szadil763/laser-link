@@ -35,10 +35,12 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Meios de comunicação | celular, telefone, rádio, televisão, computador, jornal (genéricos, sem marca) |
 | Casa e móveis | casinha, cama, sofá, mesa e cadeira, abajur, geladeira |
 | Estações do ano | a mesma árvore na primavera, no verão, no outono e no inverno (para o painel lado a lado), guarda-chuva, guarda-sol |
+| Alfabeto | um cartão por letra (A a Z): letra gorducha para colar, uma figura do banco que começa com a letra e a palavra gravada (ABELHA, BANANA, CAPIVARA...). Para H, K, Q, W e Y há figurinhas próprias: hambúrguer, kiwi, queijo, waffle e yakisoba |
+| Números | um cartão por número (0 a 9): número gorducho, a quantidade de figurinhas para contar e o nome gravado (o zero tem uma cestinha vazia) |
 | Transportes | carro, ônibus escolar, avião, barco, trem, bicicleta |
 | Folclore | Saci (sem cachimbo, para escola), Curupira, Iara, Boto-cor-de-rosa, Boitatá, Mula sem cabeça, Lobisomem |
 
-Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, folclore em `eva/folclore.ts`, profissões em `eva/profissoes.ts`, transportes em `eva/transportes.ts`, frutas e legumes em `eva/frutas.ts`, instrumentos em `eva/musica.ts`, esportes em `eva/esportes.ts`, dinossauros em `eva/dinos.ts`, insetos em `eva/insetos.ts`, corpo humano em `eva/corpo.ts`, sentimentos em `eva/sentimentos.ts`, higiene em `eva/higiene.ts`, comunicação em `eva/comunicacao.ts`, casa em `eva/casa.ts`, estações em `eva/estacoes.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, folclore em `eva/folclore.ts`, profissões em `eva/profissoes.ts`, transportes em `eva/transportes.ts`, frutas e legumes em `eva/frutas.ts`, instrumentos em `eva/musica.ts`, esportes em `eva/esportes.ts`, dinossauros em `eva/dinos.ts`, insetos em `eva/insetos.ts`, corpo humano em `eva/corpo.ts`, sentimentos em `eva/sentimentos.ts`, higiene em `eva/higiene.ts`, comunicação em `eva/comunicacao.ts`, casa em `eva/casa.ts`, estações em `eva/estacoes.ts`, alfabeto e números em `eva/alfabeto.ts` (a letra gorducha é a fonte de traço único do app engrossada, sem fonte de terceiros; a palavra gravada sai sem acento, porque essa fonte só tem maiúsculas sem acento), as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
 
 ## Como funciona
 
@@ -65,7 +67,7 @@ Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado
 
 ## Próximas fases
 
-- Mais figuras e categorias (letras com figuras, números com figuras, formas geométricas).
+- Mais figuras e categorias (formas geométricas, cores, letras minúsculas).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.
