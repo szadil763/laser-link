@@ -25,10 +25,12 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Halloween | abóbora, fantasminha, morcego, gato preto, chapéu de bruxa, caldeirão, bala (tudo fofinho, nada assustador) |
 | Profissões | médica, bombeiro, policial, professora, cozinheiro, construtor |
 | Frutas e legumes | morango, melancia, abacaxi, banana, caju, uva, laranja, pera, tomate, brócolis, berinjela, pimentão (maçã, cenoura, milho e abóbora estão em outras categorias) |
+| Instrumentos musicais | violão, tambor, teclado, xilofone, pandeiro, maracas |
+| Esportes | bola de futebol, bola de basquete, bola de vôlei, raquete e bolinha, medalha, skate |
 | Transportes | carro, ônibus escolar, avião, barco, trem, bicicleta |
 | Folclore | Saci (sem cachimbo, para escola), Curupira, Iara, Boto-cor-de-rosa, Boitatá, Mula sem cabeça, Lobisomem |
 
-Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, folclore em `eva/folclore.ts`, profissões em `eva/profissoes.ts`, transportes em `eva/transportes.ts`, frutas e legumes em `eva/frutas.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, folclore em `eva/folclore.ts`, profissões em `eva/profissoes.ts`, transportes em `eva/transportes.ts`, frutas e legumes em `eva/frutas.ts`, instrumentos em `eva/musica.ts`, esportes em `eva/esportes.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
 
 ## Como funciona
 
@@ -55,7 +57,7 @@ Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado
 
 ## Próximas fases
 
-- Mais figuras e categorias (corpo humano, instrumentos musicais, esportes).
+- Mais figuras e categorias (corpo humano, dinossauros, insetos e jardim).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.
