@@ -59,7 +59,7 @@ export interface EvaDetail {
   paths: Path[];
 }
 
-export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween" | "Folclore" | "Profissões" | "Transportes" | "Frutas e legumes" | "Instrumentos musicais" | "Esportes" | "Dinossauros" | "Insetos e jardim" | "Corpo humano" | "Sentimentos" | "Higiene" | "Meios de comunicação" | "Casa e móveis" | "Estações do ano" | "Alfabeto" | "Números" | "Formas geométricas" | "Cores";
+export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween" | "Folclore" | "Profissões" | "Transportes" | "Frutas e legumes" | "Instrumentos musicais" | "Esportes" | "Dinossauros" | "Insetos e jardim" | "Corpo humano" | "Sentimentos" | "Higiene" | "Meios de comunicação" | "Casa e móveis" | "Estações do ano" | "Alfabeto" | "Números" | "Formas geométricas" | "Cores" | "Super-heróis";
 
 export interface EvaFigure {
   id: string;

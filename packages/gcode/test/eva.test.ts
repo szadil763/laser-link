@@ -7,8 +7,8 @@ const area = { x: 300, y: 400 };
 
 describe("figuras de EVA", () => {
   it("as figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
-    expect(figs).toHaveLength(241);
-    expect(new Set(figs.map((f) => f.id)).size).toBe(241);
+    expect(figs).toHaveLength(243);
+    expect(new Set(figs.map((f) => f.id)).size).toBe(243);
     const per = (c: string) => figs.filter((f) => f.category === c).map((f) => f.id);
     expect(per("Fundo do mar")).toEqual(["peixe", "polvo", "caranguejo", "baleia", "golfinho", "estrela-do-mar", "cavalo-marinho", "tartaruga", "agua-viva", "concha", "alga"]);
     expect(per("Escola")).toEqual(["lapis", "livro", "mochila", "maca", "relogio"]);
@@ -20,6 +20,7 @@ describe("figuras de EVA", () => {
     expect(per("Dia das Mães")).toEqual(["coracao-laco", "tulipa", "vaso-de-flores", "mamae-e-filho", "envelope-coracao", "borboleta"]);
     expect(per("Dia dos Pais")).toEqual(["gravata", "camisa-gravata", "papai-e-filho", "trofeu", "caneca", "bigode-oculos"]);
     expect(per("Halloween")).toEqual(["abobora", "fantasma", "morcego", "gato-preto", "chapeu-de-bruxa", "caldeirao", "bala"]);
+    expect(per("Super-heróis")).toEqual(["super-heroina", "super-heroi"]);
     expect(per("Formas geométricas")).toEqual(["forma-circulo", "forma-quadrado", "forma-triangulo", "forma-retangulo", "forma-losango", "forma-oval", "forma-hexagono", "forma-pentagono"]);
     expect(per("Cores")).toEqual(["vermelho", "laranja", "amarelo", "verde", "azul", "roxo", "rosa", "marrom", "preto", "branco", "cinza"].map((c) => `cor-${c}`));
     expect(per("Alfabeto")).toEqual([..."abcdefghijklmnopqrstuvwxyz"].map((c) => `letra-${c}`));
