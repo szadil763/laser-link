@@ -125,12 +125,18 @@ Sempre termine dizendo o tamanho final, as operações (o que corta, o que grava
 
 **REGRA Nº 2: carimbo SEMPRE vai em NEGATIVO e ESPELHADO.** O laser queima o fundo e deixa só a arte em relevo, e a arte sai espelhada (lida ao contrário), para imprimir certo. Preto (gravar preenchido) = fundo espelhado, nunca a arte. Antes de publicar, renderize o arquivo e confirme: **fundo preto, letras e ícone vazados e espelhados**. Se a arte aparecer preta (positivo) ou em leitura normal, o arquivo está errado: não publique. Use sempre `gerar_pedido.py` (folha `carimbos-N.svg`); se rodar `carimbo_svg.py` sozinho, o padrão é `--modo fundo` (negativo espelhado), nunca use `--modo arte` para produção. Diga na entrega: "negativo e espelhado conferido".
 
-Quando a pessoa colar um código `SAP1:...` (gerado pelo editor do folder Sapienza), gere os arquivos de corte da **caixa** e dos **carimbos**. O código é base64 de JSON: `{k: 2|4|6, s: [[linha1, linha2, fonte, ícone, lado, moldura, linha3], ...], c: nome na caixa, b: "aberta"|"estojo", u: cidade}` (a linha 3 é opcional e pode faltar nos códigos antigos). Os scripts ficam na pasta do projeto `caixa-carimbos-mdf` (fora do repositório do LaserLink); se não estiver na sessão, peça a pasta ou o repositório.
+Quando a pessoa colar um código `SAP1:...` ou `SAP2:...` (mesmo formato; o site usa `SAP2:` quando algum carimbo tem linha 3; gerado pelo editor do folder Sapienza), gere os arquivos de corte da **caixa** e dos **carimbos**. O código é base64 de JSON: `{k: 2|4|6, s: [[linha1, linha2, fonte, ícone, lado, moldura, linha3], ...], c: nome na caixa, b: "aberta"|"estojo", u: cidade}` (a linha 3 é opcional e pode faltar nos códigos antigos). Os scripts ficam **neste repositório** (`szadil763/laser-link`, branch `fase-3`), em `.claude/skills/laserlink-svg/carimbos/`. A antiga pasta `caixa-carimbos-mdf` não existe mais: não peça essa pasta ao Adilson.
 
 ```bash
-cd caixa-carimbos-mdf
-python3 gerar_pedido.py "SAP1:..." --saida /tmp/pedido [--titulo "Nome do cliente"] [--margem 2.0]
+pip install --break-system-packages shapely svgelements cairosvg fonttools numpy
+cd .claude/skills/laserlink-svg/carimbos
+python3 gerar_pedido.py "SAP1:..." --saida /tmp/pedido [--titulo "Nome do cliente"]
+python3 teste_estojo.py            # folgas do estojo de 2, 4 e 6
+python3 gerar_caixa.py 4 caixa.svg # caixa aberta com frases padrão (2, 4 ou 6)
+python3 gerar_estojo.py 4 /tmp     # estojo com frases padrão (2, 4 ou 6)
 ```
+
+Reconstruído em 28/12/2026 a partir da conversa original e conferido contra os arquivos publicados: `caixa-carimbos-6.svg` e `lilian-estojo.svg` saem iguais. Só o estojo de 2 foi cortado e montado até essa data, numa versão anterior às folgas, guias e puxadores atuais. Caixa e estojo de 4 e o estojo de 6 em mesa única precisam de peça de teste. No estojo de 6 as laterais, divisórias e guias vão deitadas e a chapa usa 289 × 397 mm.
 
 `gerar_pedido.py` **para sozinho (código de saída 3)** e lista o que não dá para cumprir. Só use `--aceitar-desvios` depois de o Adilson autorizar cada desvio, e escreva o desvio autorizado na descrição publicada.
 

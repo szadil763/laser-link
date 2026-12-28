@@ -238,8 +238,9 @@ def para_path(g):
 
 
 def decodificar(cod):
-    if not cod.startswith('SAP1:'):
-        raise SystemExit('Codigo invalido: precisa comecar com SAP1:')
+    # SAP2 = mesmo formato do SAP1; o site usa esse prefixo quando algum carimbo tem linha 3
+    if not cod.startswith(('SAP1:', 'SAP2:')):
+        raise SystemExit('Codigo invalido: precisa comecar com SAP1: ou SAP2:')
     o = json.loads(base64.b64decode(cod[5:]).decode('utf-8'))
     itens = [dict(t1=a[0], t2=a[1], f=a[2], i=a[3], l=a[4], m=int(a[5]), t3=(a[6] if len(a) > 6 else '')) for a in o['s']]
     return o, itens
@@ -283,8 +284,26 @@ def relatorio(g, r):
 ARGS_F = 'Bebas Neue'
 
 
+def gerar(itens, ic, saida):
+    """grava carimbos-N.svg e as provas, e imprime letra, traco e vao de cada linha"""
+    global ARGS_F
+    os.makedirs(saida, exist_ok=True)
+    pecas = []
+    for n, d in enumerate(itens, 1):
+        ARGS_F = d['f']
+        g, r = arte(d, ic)
+        pecas.append(g)
+        if r['linhas'] and r['tam'] < 2.3:
+            print(f'AVISO: carimbo {n} com letra pequena ({r["tam"]:.1f} mm).')
+        for s_, tr, vao in relatorio(g, r):
+            print(f'  carimbo {n}: "{s_}" letra {r["tam"]:.2f} mm, traco {tr} mm, menor vao {vao}')
+        prova_png(g, os.path.join(saida, f'prova-{n}.png'))
+    open(os.path.join(saida, f'carimbos-{len(itens)}.svg'), 'w').write(folha_mesa(pecas))
+    print(f'{len(itens)} carimbos {W:g} x {H:g} mm em {saida}/ (negativos, espelhados, material {MATERIAL}).')
+
+
 def main():
-    global H, ARGS_F
+    global H
     ap = argparse.ArgumentParser()
     ap.add_argument('codigo')
     ap.add_argument('--saida', default='pedido')
@@ -295,21 +314,8 @@ def main():
     if a.sem_reforco:
         global PAD, ICONE_MAX, COMP, LINHA_K, GAP_ICONE
         PAD, ICONE_MAX, COMP, LINHA_K, GAP_ICONE = 1.2, None, 0.0, 1.12, 1.2
-    o, itens = decodificar(a.codigo.strip())
-    ic = icones()
-    os.makedirs(a.saida, exist_ok=True)
-    pecas = []
-    for n, d in enumerate(itens, 1):
-        ARGS_F = d['f']
-        g, r = arte(d, ic)
-        pecas.append(g)
-        if r['linhas'] and r['tam'] < 2.3:
-            print(f'AVISO: carimbo {n} com letra pequena ({r["tam"]:.1f} mm).')
-        for s_, tr, vao in relatorio(g, r):
-            print(f'  carimbo {n}: "{s_}" letra {r["tam"]:.2f} mm, traco {tr} mm, menor vao {vao}')
-        prova_png(g, os.path.join(a.saida, f'prova-{n}.png'))
-    open(os.path.join(a.saida, f'carimbos-{len(itens)}.svg'), 'w').write(folha_mesa(pecas))
-    print(f'{len(itens)} carimbos {W:g} x {H:g} mm em {a.saida}/ (negativos, espelhados, material {MATERIAL}).')
+    _, itens = decodificar(a.codigo.strip())
+    gerar(itens, icones(), a.saida)
 
 
 if __name__ == '__main__':
