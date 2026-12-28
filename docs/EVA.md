@@ -11,7 +11,7 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Comidas | sorvete |
 | Fundo do mar | peixe, polvo, caranguejo, baleia, golfinho, estrela-do-mar, cavalo-marinho, tartaruga, água-viva, concha, alga |
 | Crianças | menino, menina |
-| Escola | lápis, livro, mochila, maçã, relógio |
+| Escola | lápis, livro, mochila, maçã, relógio, ursinha e ursinho de mochila (`eva/ursinhos.ts`, para painel de volta às aulas) |
 | Fazenda | vaca, porco, galinha, ovelha, pintinho |
 | Selva | leão, macaco, elefante, girafa, zebra |
 | Espaço | astronauta, foguete, planeta (anel em duas peças: atrás e na frente), alienígena, disco voador |

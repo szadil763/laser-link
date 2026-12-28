@@ -19,6 +19,7 @@ import { formasFigures } from "./formas.js";
 import { frutasFigures } from "./frutas.js";
 import { halloweenFigures } from "./halloween.js";
 import { heroisFigures } from "./herois.js";
+import { ursinhosFigures } from "./ursinhos.js";
 import { higieneFigures } from "./higiene.js";
 import { insetosFigures } from "./insetos.js";
 import { juninaFigures } from "./junina.js";
@@ -177,6 +178,6 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  const bank = [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures(), ...corpoFigures(), ...sentimentosFigures(), ...higieneFigures(), ...comunicacaoFigures(), ...casaFigures(), ...estacoesFigures(), ...heroisFigures()];
+  const bank = [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures(), ...corpoFigures(), ...sentimentosFigures(), ...higieneFigures(), ...comunicacaoFigures(), ...casaFigures(), ...estacoesFigures(), ...heroisFigures(), ...ursinhosFigures()];
   return [...bank, ...alfabetoFigures(bank), ...formasFigures(), ...coresFigures(bank)];
 }
