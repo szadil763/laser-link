@@ -33,7 +33,7 @@ function card(d: Draft, i: number, ch: string, word: string): void {
 }
 
 /** Põe uma figura do banco dentro da caixa (x, y, w, h), centrada e sem deformar. */
-function place(d: Draft, fig: EvaFigure, box: [number, number, number, number], orderBase: number): void {
+export function place(d: Draft, fig: EvaFigure, box: [number, number, number, number], orderBase: number): void {
   const [bx, by, bw, bh] = box;
   const s = Math.min(bw / fig.width, bh / fig.height);
   const ox = bx + (bw - fig.width * s) / 2;

@@ -5,6 +5,7 @@ import { alfabetoFigures } from "./alfabeto.js";
 import { aniversarioFigures } from "./aniversario.js";
 import { casaFigures } from "./casa.js";
 import { comunicacaoFigures } from "./comunicacao.js";
+import { coresFigures } from "./cores.js";
 import { corpoFigures } from "./corpo.js";
 import { dinosFigures } from "./dinos.js";
 import { emojiFigures } from "./emojis.js";
@@ -14,6 +15,7 @@ import { escolaFigures } from "./escola.js";
 import { espacoFigures } from "./espaco.js";
 import { fazendaFigures } from "./fazenda.js";
 import { folcloreFigures } from "./folclore.js";
+import { formasFigures } from "./formas.js";
 import { frutasFigures } from "./frutas.js";
 import { halloweenFigures } from "./halloween.js";
 import { higieneFigures } from "./higiene.js";
@@ -175,5 +177,5 @@ function menina(): EvaFigure {
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
   const bank = [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures(), ...corpoFigures(), ...sentimentosFigures(), ...higieneFigures(), ...comunicacaoFigures(), ...casaFigures(), ...estacoesFigures()];
-  return [...bank, ...alfabetoFigures(bank)];
+  return [...bank, ...alfabetoFigures(bank), ...formasFigures(), ...coresFigures(bank)];
 }
