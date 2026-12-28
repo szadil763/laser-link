@@ -59,7 +59,7 @@ export interface EvaDetail {
   paths: Path[];
 }
 
-export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween" | "Folclore" | "Profissões" | "Transportes" | "Frutas e legumes" | "Instrumentos musicais" | "Esportes" | "Dinossauros" | "Insetos e jardim";
+export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween" | "Folclore" | "Profissões" | "Transportes" | "Frutas e legumes" | "Instrumentos musicais" | "Esportes" | "Dinossauros" | "Insetos e jardim" | "Corpo humano" | "Sentimentos";
 
 export interface EvaFigure {
   id: string;
