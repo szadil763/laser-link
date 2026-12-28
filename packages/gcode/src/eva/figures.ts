@@ -2,6 +2,7 @@ import type { Path } from "../types.js";
 import { circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union } from "./geom.js";
 import { cheeks, draft, eye, finish, happyEye, kidBase, smile, type Draft } from "./kit.js";
 import { aniversarioFigures } from "./aniversario.js";
+import { dinosFigures } from "./dinos.js";
 import { emojiFigures } from "./emojis.js";
 import { esportesFigures } from "./esportes.js";
 import { escolaFigures } from "./escola.js";
@@ -10,6 +11,7 @@ import { fazendaFigures } from "./fazenda.js";
 import { folcloreFigures } from "./folclore.js";
 import { frutasFigures } from "./frutas.js";
 import { halloweenFigures } from "./halloween.js";
+import { insetosFigures } from "./insetos.js";
 import { juninaFigures } from "./junina.js";
 import { maesFigures } from "./maes.js";
 import { musicaFigures } from "./musica.js";
@@ -165,5 +167,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures()];
 }
