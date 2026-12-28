@@ -13,6 +13,8 @@ import { maesFigures } from "./maes.js";
 import { natalFigures } from "./natal.js";
 import { paisFigures } from "./pais.js";
 import { pascoaFigures } from "./pascoa.js";
+import { profissoesFigures } from "./profissoes.js";
+import { transportesFigures } from "./transportes.js";
 import { selvaFigures } from "./selva.js";
 import { marFigures } from "./mar.js";
 import type { EvaFigure } from "./types.js";
@@ -160,5 +162,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures()];
 }
