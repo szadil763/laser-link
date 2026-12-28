@@ -12,8 +12,11 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Fundo do mar | peixe, polvo, caranguejo, baleia, golfinho, estrela-do-mar, cavalo-marinho, tartaruga, água-viva, concha, alga |
 | Crianças | menino, menina |
 | Escola | lápis, livro, mochila, maçã, relógio |
+| Fazenda | vaca, porco, galinha, ovelha, pintinho |
+| Selva | leão, macaco, elefante, girafa, zebra |
+| Espaço | astronauta, foguete, planeta (anel em duas peças: atrás e na frente), alienígena, disco voador |
 
-Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
 
 ## Como funciona
 
@@ -40,7 +43,7 @@ Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado
 
 ## Próximas fases
 
-- Mais figuras e categorias (animais da fazenda e da selva, emojis, festas).
+- Mais figuras e categorias (emojis, festas juninas, datas comemorativas).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.

@@ -2,6 +2,9 @@ import type { Path } from "../types.js";
 import { circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union } from "./geom.js";
 import { cheeks, draft, eye, finish, happyEye, smile, type Draft } from "./kit.js";
 import { escolaFigures } from "./escola.js";
+import { espacoFigures } from "./espaco.js";
+import { fazendaFigures } from "./fazenda.js";
+import { selvaFigures } from "./selva.js";
 import { marFigures } from "./mar.js";
 import type { EvaFigure } from "./types.js";
 
@@ -158,5 +161,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), menino(), menina(), ...escolaFigures()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures()];
 }
