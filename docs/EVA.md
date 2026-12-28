@@ -2,6 +2,19 @@
 
 Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 
+## Banco de figuras
+
+| Categoria | Figuras |
+|---|---|
+| Céu e clima | sol, nuvem, estrela, lua |
+| Animais | abelha, capivara |
+| Comidas | sorvete |
+| Fundo do mar | peixe, polvo, caranguejo, baleia, golfinho, estrela-do-mar, cavalo-marinho, tartaruga, água-viva, concha, alga |
+| Crianças | menino, menina |
+| Escola | lápis, livro, mochila, maçã, relógio |
+
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+
 ## Como funciona
 
 - Cada figura do banco (`packages/gcode/src/eva/figures.ts`) é feita de **partes**. Cada parte tem nome, cor de EVA e **ordem de colagem** (0 embaixo). As partes de baixo passam um pouco por baixo das de cima.
@@ -18,7 +31,7 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 
 ## Nova figura
 
-Desenhe em `figures.ts` com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado, estrela, juntar, recortar, cruzar, arredondar). Regras:
+Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado, estrela, polígono, curva, traço que afina, girar, espelhar, juntar, recortar, cruzar, arredondar). Regras:
 
 - Figuras **originais**: não copiar personagens nem desenhos de outras pessoas ou marcas.
 - Toda parte é fechada. Partes de baixo passam 2 a 3 mm por baixo das de cima.
@@ -27,7 +40,7 @@ Desenhe em `figures.ts` com as formas de `eva/geom.ts` (círculo, elipse, retân
 
 ## Próximas fases
 
-- Mais figuras e categorias (escola, fundo do mar, animais, emojis).
+- Mais figuras e categorias (animais da fazenda e da selva, emojis, festas).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.

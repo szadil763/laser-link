@@ -1,5 +1,5 @@
 import ClipperLib from "clipper-lib";
-import { closeRing } from "../geometry.js";
+import { closeRing, signedArea } from "../geometry.js";
 import type { Path, Point } from "../types.js";
 
 /**
@@ -122,8 +122,9 @@ export function rrect(x: number, y: number, w: number, h: number, r: number): Sh
   return ring(pts);
 }
 
+/** Polígono sempre no sentido anti-horário: misturar sentidos numa junção abriria buracos onde as formas se cruzam. */
 export function polygon(points: Point[]): Shape {
-  return ring(points);
+  return ring(signedArea(points) < 0 ? points.slice().reverse() : points);
 }
 
 /** Estrela de `n` pontas, a primeira apontando para `rotDeg` (90 = para cima). */
@@ -160,4 +161,63 @@ export function qcurve(p0: Point, c: Point, p1: Point, n = 24): Path {
 
 export function line(a: Point, b: Point): Path {
   return { closed: false, points: [a, b] };
+}
+
+/** Curva aberta de Bézier cúbica (só os pontos). */
+export function cubic(p0: Point, c1: Point, c2: Point, p1: Point, n = 32): Point[] {
+  const pts: Point[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const u = 1 - t;
+    pts.push([
+      u ** 3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * p1[0],
+      u ** 3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * p1[1],
+    ]);
+  }
+  return pts;
+}
+
+/**
+ * Traço que afina: largura `w0` no começo e `w1` no fim, pontas redondas.
+ * Para tentáculos, rabos, folhas de alga e cabinhos.
+ */
+export function taper(points: readonly Point[], w0: number, w1: number): Shape {
+  if (points.length < 2) return [];
+  const lens = [0];
+  for (let i = 1; i < points.length; i++) lens.push(lens[i - 1]! + Math.hypot(points[i]![0] - points[i - 1]![0], points[i]![1] - points[i - 1]![1]));
+  const total = lens[lens.length - 1]! || 1;
+  const width = (i: number): number => Math.max(0.6, w0 + (w1 - w0) * (lens[i]! / total));
+  // um pedaço (trapézio) por trecho, mais um círculo em cada ponto: não se cruza nem nas curvas fechadas
+  const pieces: Shape[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i]!;
+    pieces.push(circle(p[0], p[1], width(i) / 2));
+    if (i === 0) continue;
+    const a = points[i - 1]!;
+    const l = Math.hypot(p[0] - a[0], p[1] - a[1]);
+    if (l < 1e-6) continue;
+    const nx = -(p[1] - a[1]) / l;
+    const ny = (p[0] - a[0]) / l;
+    const wa = width(i - 1) / 2;
+    const wb = width(i) / 2;
+    pieces.push(polygon([[a[0] + nx * wa, a[1] + ny * wa], [p[0] + nx * wb, p[1] + ny * wb], [p[0] - nx * wb, p[1] - ny * wb], [a[0] - nx * wa, a[1] - ny * wa]]));
+  }
+  return union(...pieces);
+}
+
+/** Gira a forma `deg` graus em volta de (cx, cy). */
+export function rotate(shape: Shape, deg: number, cx: number, cy: number): Shape {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return shape.map((p) => ({ ...p, points: p.points.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c] as Point) }));
+}
+
+/** Espelha na horizontal em volta da linha x = cx (desenha um lado, copia o outro). */
+export function mirrorX(shape: Shape, cx: number): Shape {
+  return shape.map((p) => ({ ...p, points: p.points.map(([x, y]) => [2 * cx - x, y] as Point).reverse() }));
+}
+
+export function move(shape: Shape, dx: number, dy: number): Shape {
+  return shape.map((p) => ({ ...p, points: p.points.map(([x, y]) => [x + dx, y + dy] as Point) }));
 }

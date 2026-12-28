@@ -22,6 +22,7 @@ export const EVA_COLORS: readonly EvaColor[] = [
   { id: "roxo", name: "Roxo", hex: "#8e5cd9" },
   { id: "azul-bebe", name: "Azul-bebê", hex: "#bde0fe" },
   { id: "azul", name: "Azul", hex: "#3a86ff" },
+  { id: "turquesa", name: "Turquesa", hex: "#2ec4b6" },
   { id: "azul-marinho", name: "Azul-marinho", hex: "#1d3557" },
   { id: "verde-claro", name: "Verde-claro", hex: "#a7e08c" },
   { id: "verde", name: "Verde", hex: "#2a9d4b" },
@@ -58,7 +59,7 @@ export interface EvaDetail {
   paths: Path[];
 }
 
-export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças";
+export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola";
 
 export interface EvaFigure {
   id: string;

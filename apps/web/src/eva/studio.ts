@@ -192,6 +192,9 @@ export class EvaStudio {
 
   private bind(): void {
     this.bound = true;
+    // categorias na ordem em que aparecem no banco de figuras
+    const cats = [...new Set(this.figures.map((f) => f.category))];
+    $<HTMLSelectElement>("ev-cat").append(...cats.map((c) => Object.assign(document.createElement("option"), { value: c, textContent: c })));
     $<HTMLSelectElement>("ev-cat").addEventListener("change", () => this.renderGallery());
     $("ev-thumbs").addEventListener("click", (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-fig]");

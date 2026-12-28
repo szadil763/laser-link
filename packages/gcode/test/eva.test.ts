@@ -6,8 +6,12 @@ const fig = (id: string) => figs.find((f) => f.id === id)!;
 const area = { x: 300, y: 400 };
 
 describe("figuras de EVA", () => {
-  it("as 10 figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
-    expect(figs.map((f) => f.id)).toEqual(["sol", "nuvem", "estrela", "lua", "abelha", "capivara", "sorvete", "peixe", "menino", "menina"]);
+  it("as figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
+    expect(figs).toHaveLength(25);
+    expect(new Set(figs.map((f) => f.id)).size).toBe(25);
+    const per = (c: string) => figs.filter((f) => f.category === c).map((f) => f.id);
+    expect(per("Fundo do mar")).toEqual(["peixe", "polvo", "caranguejo", "baleia", "golfinho", "estrela-do-mar", "cavalo-marinho", "tartaruga", "agua-viva", "concha", "alga"]);
+    expect(per("Escola")).toEqual(["lapis", "livro", "mochila", "maca", "relogio"]);
     for (const f of figs) {
       const ids = new Set(f.parts.map((p) => p.id));
       expect(ids.size).toBe(f.parts.length);
@@ -80,5 +84,21 @@ describe("figuras de EVA", () => {
   it("peça maior que a folha fica de fora e é avisada", () => {
     const sets = evaCutSheets([{ figure: fig("menino"), size: 1000, quantity: 1 }], area);
     expect(sets.some((s) => s.tooBig.length > 0)).toBe(true);
+  });
+});
+
+describe("formas", () => {
+  it("traço que afina não abre buracos nas curvas fechadas nem ao juntar com outras formas", async () => {
+    const { taper, union, circle, cubic, polygon } = await import("../src/eva/geom.js");
+    const { signedArea } = await import("../src/geometry.js");
+    const curl = [...cubic([0, 0], [-10, -40], [40, -60], [36, -30]), ...cubic([36, -30], [34, -14], [14, -16], [18, -28]).slice(1)];
+    const t = union(taper(curl, 24, 8), circle(0, 0, 14), polygon([[0, 0], [-30, 10], [-30, -10]]));
+    const outer = t.filter((r) => signedArea(r.points) > 0);
+    const holes = t.filter((r) => signedArea(r.points) < 0);
+    expect(outer).toHaveLength(1); // uma peça só
+    // o único furo é o "olho" do caracol, de verdade; nenhuma fresta minúscula entre os pedaços
+    expect(holes.every((h) => -signedArea(h.points) > 20)).toBe(true);
+    // e em todas as figuras do banco também não há frestas
+    for (const f of figs) for (const p of f.parts) for (const r of p.shape) expect(Math.abs(signedArea(r.points))).toBeGreaterThan(2);
   });
 });

@@ -1,65 +1,15 @@
-import { boundsOfPaths, transformPaths } from "../geometry.js";
-import type { Path, Point } from "../types.js";
-import { arc, circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union, type Shape } from "./geom.js";
-import type { EvaCategory, EvaDetail, EvaFigure, EvaPart } from "./types.js";
+import type { Path } from "../types.js";
+import { circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union } from "./geom.js";
+import { cheeks, draft, eye, finish, happyEye, smile, type Draft } from "./kit.js";
+import { escolaFigures } from "./escola.js";
+import { marFigures } from "./mar.js";
+import type { EvaFigure } from "./types.js";
 
 /**
  * Figuras originais da Sapienza para painéis de EVA. Cada parte é uma peça de uma cor;
  * os detalhes (olhos, boca, linhas) são gravados no EVA da parte indicada.
  * Desenhadas em mm, Y para cima; `finish` encosta a figura em (0, 0).
  */
-
-interface Draft {
-  parts: EvaPart[];
-  details: EvaDetail[];
-  part(id: string, name: string, color: string, order: number, shape: Shape): void;
-  detail(part: string, mode: "line" | "fill", ...paths: Path[]): void;
-}
-
-function draft(): Draft {
-  const parts: EvaPart[] = [];
-  const details: EvaDetail[] = [];
-  return {
-    parts,
-    details,
-    part: (id, name, color, order, shape) => void parts.push({ id, name, color, order, shape }),
-    detail: (part, mode, ...paths) => void details.push({ part, mode, paths }),
-  };
-}
-
-/** Olho com brilho: pupila gravada (escura) com um pontinho sem gravar. */
-function eye(cx: number, cy: number, r: number): Path[] {
-  return diff(circle(cx, cy, r), circle(cx + r * 0.35, cy + r * 0.35, r * 0.32));
-}
-
-/** Sorriso: arco para baixo com largura `w` e profundidade `h`. */
-function smile(cx: number, cy: number, w: number, h: number): Path {
-  return arc(cx, cy + h, w / 2, h, 200, 340);
-}
-
-/** Olho fechado feliz (∩). */
-function happyEye(cx: number, cy: number, w: number): Path {
-  return arc(cx, cy - w * 0.25, w / 2, w * 0.45, 20, 160);
-}
-
-function finish(id: string, name: string, category: EvaCategory, d: Draft): EvaFigure {
-  const all: Path[] = [...d.parts.flatMap((p) => p.shape), ...d.details.flatMap((x) => x.paths)];
-  const b = boundsOfPaths(all)!;
-  const move = (paths: Path[]): Path[] => transformPaths(paths, ([x, y]) => [x - b.minX, y - b.minY] as Point);
-  return {
-    id,
-    name,
-    category,
-    width: b.maxX - b.minX,
-    height: b.maxY - b.minY,
-    parts: d.parts.map((p) => ({ ...p, shape: move(p.shape) })),
-    details: d.details.map((x) => ({ ...x, paths: move(x.paths) })),
-  };
-}
-
-function cheeks(d: Draft, order: number, a: Point, b: Point, r: number, color = "rosa"): void {
-  d.part("bochechas", "Bochechas", color, order, union(circle(a[0], a[1], r), circle(b[0], b[1], r)));
-}
 
 function sol(): EvaFigure {
   const d = draft();
@@ -208,5 +158,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), menino(), menina()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), menino(), menina(), ...escolaFigures()];
 }
