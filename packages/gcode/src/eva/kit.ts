@@ -1,4 +1,4 @@
-import { boundsOfPaths, transformPaths } from "../geometry.js";
+import { boundsOfPaths, signedArea, transformPaths } from "../geometry.js";
 import type { Path, Point } from "../types.js";
 import { arc, circle, diff, polygon, rotate, roundCorners, rrect, union, type Shape } from "./geom.js";
 import type { EvaCategory, EvaDetail, EvaFigure, EvaPart } from "./types.js";
@@ -54,7 +54,11 @@ export function happyEye(cx: number, cy: number, w: number): Path {
   return arc(cx, cy - w * 0.25, w / 2, w * 0.45, 20, 160);
 }
 
+/** Furo ou lasca menor que isto (mm²) é sobra de junção de formas, nunca desenho: sai da peça. */
+const MIN_RING_AREA = 3;
+
 export function finish(id: string, name: string, category: EvaCategory, d: Draft): EvaFigure {
+  for (const p of d.parts) p.shape = p.shape.filter((r) => !r.closed || Math.abs(signedArea(r.points)) >= MIN_RING_AREA);
   const all: Path[] = [...d.parts.flatMap((p) => p.shape), ...d.details.flatMap((x) => x.paths)];
   const b = boundsOfPaths(all)!;
   const move = (paths: Path[]): Path[] => transformPaths(paths, ([x, y]) => [x - b.minX, y - b.minY] as Point);

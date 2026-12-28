@@ -23,8 +23,9 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Dia dos Pais | gravata, camisa com gravata, papai e filho, troféu, caneca, bigode e óculos |
 | Aniversário | bolo com velas, balões, chapéu de festa, cupcake, pirulito |
 | Halloween | abóbora, fantasminha, morcego, gato preto, chapéu de bruxa, caldeirão, bala (tudo fofinho, nada assustador) |
+| Folclore | Saci (sem cachimbo, para escola), Curupira, Iara, Boto-cor-de-rosa, Boitatá, Mula sem cabeça, Lobisomem |
 
-Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, Páscoa em `eva/pascoa.ts`, Natal em `eva/natal.ts`, Dia das Mães em `eva/maes.ts`, aniversário em `eva/aniversario.ts`, Dia dos Pais em `eva/pais.ts`, Halloween em `eva/halloween.ts`, folclore em `eva/folclore.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
 
 ## Como funciona
 
@@ -51,7 +52,7 @@ Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado
 
 ## Próximas fases
 
-- Mais figuras e categorias (profissões, transportes, folclore brasileiro).
+- Mais figuras e categorias (profissões, transportes, corpo humano, frutas e legumes).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.

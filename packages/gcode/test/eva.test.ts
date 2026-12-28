@@ -7,8 +7,8 @@ const area = { x: 300, y: 400 };
 
 describe("figuras de EVA", () => {
   it("as figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
-    expect(figs).toHaveLength(93);
-    expect(new Set(figs.map((f) => f.id)).size).toBe(93);
+    expect(figs).toHaveLength(100);
+    expect(new Set(figs.map((f) => f.id)).size).toBe(100);
     const per = (c: string) => figs.filter((f) => f.category === c).map((f) => f.id);
     expect(per("Fundo do mar")).toEqual(["peixe", "polvo", "caranguejo", "baleia", "golfinho", "estrela-do-mar", "cavalo-marinho", "tartaruga", "agua-viva", "concha", "alga"]);
     expect(per("Escola")).toEqual(["lapis", "livro", "mochila", "maca", "relogio"]);
@@ -20,6 +20,7 @@ describe("figuras de EVA", () => {
     expect(per("Dia das Mães")).toEqual(["coracao-laco", "tulipa", "vaso-de-flores", "mamae-e-filho", "envelope-coracao", "borboleta"]);
     expect(per("Dia dos Pais")).toEqual(["gravata", "camisa-gravata", "papai-e-filho", "trofeu", "caneca", "bigode-oculos"]);
     expect(per("Halloween")).toEqual(["abobora", "fantasma", "morcego", "gato-preto", "chapeu-de-bruxa", "caldeirao", "bala"]);
+    expect(per("Folclore")).toEqual(["saci", "curupira", "iara", "boto", "boitata", "mula-sem-cabeca", "lobisomem"]);
     expect(per("Aniversário")).toEqual(["bolo", "baloes", "chapeu-de-festa", "cupcake", "pirulito"]);
     expect(per("Natal")).toEqual(["papai-noel", "arvore-de-natal", "boneco-de-neve", "rena", "presente", "sino", "bengala-doce", "gorro"]);
     expect(per("Festa junina")).toEqual(["bandeirinhas", "balao-junino", "fogueira", "chapeu-de-palha", "milho", "pipoca", "menino-caipira", "menina-caipira"]);

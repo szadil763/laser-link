@@ -59,7 +59,7 @@ export interface EvaDetail {
   paths: Path[];
 }
 
-export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween";
+export type EvaCategory = "Céu e clima" | "Animais" | "Comidas" | "Fundo do mar" | "Crianças" | "Escola" | "Fazenda" | "Selva" | "Espaço" | "Emojis" | "Festa junina" | "Páscoa" | "Natal" | "Dia das Mães" | "Dia dos Pais" | "Aniversário" | "Halloween" | "Folclore";
 
 export interface EvaFigure {
   id: string;
