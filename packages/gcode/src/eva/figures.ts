@@ -2,11 +2,13 @@ import type { Path } from "../types.js";
 import { circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union } from "./geom.js";
 import { cheeks, draft, eye, finish, happyEye, kidBase, smile, type Draft } from "./kit.js";
 import { aniversarioFigures } from "./aniversario.js";
+import { casaFigures } from "./casa.js";
 import { comunicacaoFigures } from "./comunicacao.js";
 import { corpoFigures } from "./corpo.js";
 import { dinosFigures } from "./dinos.js";
 import { emojiFigures } from "./emojis.js";
 import { esportesFigures } from "./esportes.js";
+import { estacoesFigures } from "./estacoes.js";
 import { escolaFigures } from "./escola.js";
 import { espacoFigures } from "./espaco.js";
 import { fazendaFigures } from "./fazenda.js";
@@ -171,5 +173,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures(), ...corpoFigures(), ...sentimentosFigures(), ...higieneFigures(), ...comunicacaoFigures()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures(), ...pascoaFigures(), ...natalFigures(), ...maesFigures(), ...paisFigures(), ...aniversarioFigures(), ...halloweenFigures(), ...folcloreFigures(), ...profissoesFigures(), ...transportesFigures(), ...frutasFigures(), ...musicaFigures(), ...esportesFigures(), ...dinosFigures(), ...insetosFigures(), ...corpoFigures(), ...sentimentosFigures(), ...higieneFigures(), ...comunicacaoFigures(), ...casaFigures(), ...estacoesFigures()];
 }
