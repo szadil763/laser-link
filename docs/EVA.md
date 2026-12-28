@@ -1,0 +1,33 @@
+# Painel de EVA
+
+Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
+
+## Como funciona
+
+- Cada figura do banco (`packages/gcode/src/eva/figures.ts`) é feita de **partes**. Cada parte tem nome, cor de EVA e **ordem de colagem** (0 embaixo). As partes de baixo passam um pouco por baixo das de cima.
+- **Detalhes** (olhos, boca, linhas da casquinha) pertencem a uma parte e são **gravados** no EVA dela: `line` grava a linha e `fill` grava preenchido (fica escuro, como pupila).
+- Na janela **EVA** a pessoa escolhe figuras, tamanho (lado maior) e quantidade, e pode trocar a cor de uma parte, juntar partes ou deixar uma parte sem cortar.
+- As peças de todas as figuras são agrupadas **por cor** e distribuídas em folhas do tamanho da área útil da mesa (`evaCutSheets`). Uma parte com pedaços soltos (dois braços, duas bochechas) vira peças separadas.
+- A **folha de montagem** (`assemblyHtml`) mostra cada figura com o número das peças na ordem de colagem e quantas folhas de cada cor são precisas.
+
+## Cortar
+
+1. Abra a folha de uma cor na mesa (**Folha 1 na mesa**). A camada já vem com o material EVA (o de exemplo é **EVA 2 mm**).
+2. Coloque a folha de EVA no canto da origem, confira com **Simular** e **Enquadrar** e corte. A gravação dos detalhes vem antes do corte.
+3. EVA derrete fácil: use pouca potência, mantenha a exaustão ligada e teste antes numa sobra.
+
+## Nova figura
+
+Desenhe em `figures.ts` com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado, estrela, juntar, recortar, cruzar, arredondar). Regras:
+
+- Figuras **originais**: não copiar personagens nem desenhos de outras pessoas ou marcas.
+- Toda parte é fechada. Partes de baixo passam 2 a 3 mm por baixo das de cima.
+- Peça menor que ~3 mm não corta bem em EVA. Detalhe fino vai como gravação.
+- Rode `npm test`: os testes conferem que tudo cabe nas folhas e que os detalhes caem dentro das suas peças.
+
+## Próximas fases
+
+- Mais figuras e categorias (escola, fundo do mar, animais, emojis).
+- Vetorizar uma imagem enviada pela pessoa, separando por cor.
+- Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
+- Exportar o molde em PDF para imprimir.

@@ -20,6 +20,7 @@ import {
   phraseParts,
   type Bounds,
   type PanelPart,
+  type PlacedPart,
   type PassOrder,
   type Path,
   type GenerateResult,
@@ -52,6 +53,7 @@ import {
   type ShapeText,
 } from "./model.js";
 import GenWorker from "./gen-worker.ts?worker&inline";
+import { EvaStudio } from "../eva/studio.js";
 import { LayerCache, strokeSegments } from "../segment-cache.js";
 import type { GenRequest, GenResponse } from "./gen-worker.js";
 import { addUserFont, allFonts, cssFamily, fontLabel, fontTextToPaths, loadFont, shapeLine, SINGLE_STROKE } from "./fonts.js";
@@ -155,6 +157,16 @@ export class Workspace {
   private limits: AgentLimits = { maxSpindle: 1000, minSpindle: 0, workArea: { x: 400, y: 400 }, framePower: 10, frameFeed: 3000 };
   private haveLimits = false;
   private materials: Material[] = structuredClone(DEFAULT_MATERIALS);
+  /** Painel de EVA (janela com o banco de figuras). */
+  private readonly eva = new EvaStudio({
+    area: () => this.limits.workArea,
+    loadSheet: (title, placed) => {
+      // material EVA da biblioteca (o de exemplo é "EVA 2 mm"); sem ele, o primeiro
+      const mat = this.materials.find((m) => m.id === "eva-2") ?? this.materials.find((m) => /\beva\b/i.test(m.name)) ?? this.materials[0];
+      this.loadPlacedParts(title, placed, mat);
+    },
+    toast: (text) => this.host.toast(text),
+  });
   /** "Salvar no agente" foi clicado e a biblioteca nova ainda não voltou. */
   private materialsSaving = false;
   private result: GenerateResult | null = null;
@@ -682,14 +694,24 @@ export class Workspace {
     $<HTMLInputElement>("pn-sheet").max = String(sheets.length);
     $("pn-sheets").textContent = `de ${sheets.length}`;
     const title = kind === "phrase" ? "Painel: frase" : kind === "bunting" ? "Painel: bandeirolas" : "Painel: lápis";
-    this.resetDesign(sheets.length > 1 ? `${title} (chapa ${sheetNo} de ${sheets.length})` : title);
-    const mat = this.materials[0];
+    this.loadPlacedParts(sheets.length > 1 ? `${title} (chapa ${sheetNo} de ${sheets.length})` : title, sheets[sheetNo - 1]!, this.materials[0]);
+    const parts1 = sheets[sheetNo - 1]!.length;
+    const more =
+      sheets.length <= 1 ? "" : sheetNo < sheets.length ? ` Chapa ${sheetNo} de ${sheets.length}: depois de cortar, abra Painel de novo e gere a chapa ${sheetNo + 1}.` : ` Esta é a última chapa (${sheetNo} de ${sheets.length}).`;
+    const big = tooBig.length ? ` Ficaram de fora por serem maiores que a mesa: ${tooBig.slice(0, 3).join(", ")}${tooBig.length > 3 ? "…" : ""}.` : "";
+    this.host.toast(`${parts1} peça(s) na mesa.${more}${big}`);
+    return null;
+  }
+
+  /** Põe na mesa peças já distribuídas numa chapa: cortes, gravações em linha e preenchidas, cada peça agrupada. */
+  private loadPlacedParts(title: string, placed: readonly PlacedPart[], mat: Material | undefined): void {
+    this.resetDesign(title);
     const layers: Record<"cut" | "line" | "fill", Layer> = {
       cut: makeLayer("Cortes", MODE_INFO.cut.color, "cut", mat),
       line: makeLayer("Gravar linha", MODE_INFO.line.color, "line", mat),
       fill: makeLayer("Gravar preenchido", MODE_INFO.fill.color, "fill", mat),
     };
-    for (const { part, dx, dy } of sheets[sheetNo - 1]!) {
+    for (const { part, dx, dy } of placed) {
       const group = newId("G");
       const add = (layer: Layer, paths: Path[], suffix: string): void => {
         paths.forEach((p, i) => {
@@ -709,12 +731,6 @@ export class Workspace {
     this.layers = [layers.fill, layers.line, layers.cut].filter((l) => l.shapes.length);
     this.view.fitTo(null);
     this.refresh();
-    const parts1 = sheets[sheetNo - 1]!.length;
-    const more =
-      sheets.length <= 1 ? "" : sheetNo < sheets.length ? ` Chapa ${sheetNo} de ${sheets.length}: depois de cortar, abra Painel de novo e gere a chapa ${sheetNo + 1}.` : ` Esta é a última chapa (${sheetNo} de ${sheets.length}).`;
-    const big = tooBig.length ? ` Ficaram de fora por serem maiores que a mesa: ${tooBig.slice(0, 3).join(", ")}${tooBig.length > 3 ? "…" : ""}.` : "";
-    this.host.toast(`${parts1} peça(s) na mesa.${more}${big}`);
-    return null;
   }
 
   /** Baixa um arquivo gerado no navegador. */
@@ -2766,6 +2782,7 @@ export class Workspace {
       dlg.showModal();
     });
     $("p-materials").addEventListener("click", () => this.openMaterials());
+    $("p-eva").addEventListener("click", () => this.eva.open());
     $("p-box-gen").addEventListener("click", () => this.openBox());
     $("p-parts").addEventListener("click", () => this.openParts());
     $("p-panel").addEventListener("click", () => this.openPanel());
