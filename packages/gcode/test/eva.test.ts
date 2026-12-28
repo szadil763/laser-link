@@ -7,14 +7,16 @@ const area = { x: 300, y: 400 };
 
 describe("figuras de EVA", () => {
   it("as figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
-    expect(figs).toHaveLength(40);
-    expect(new Set(figs.map((f) => f.id)).size).toBe(40);
+    expect(figs).toHaveLength(56);
+    expect(new Set(figs.map((f) => f.id)).size).toBe(56);
     const per = (c: string) => figs.filter((f) => f.category === c).map((f) => f.id);
     expect(per("Fundo do mar")).toEqual(["peixe", "polvo", "caranguejo", "baleia", "golfinho", "estrela-do-mar", "cavalo-marinho", "tartaruga", "agua-viva", "concha", "alga"]);
     expect(per("Escola")).toEqual(["lapis", "livro", "mochila", "maca", "relogio"]);
     expect(per("Fazenda")).toEqual(["vaca", "porco", "galinha", "ovelha", "pintinho"]);
     expect(per("Selva")).toEqual(["leao", "macaco", "elefante", "girafa", "zebra"]);
     expect(per("Espaço")).toEqual(["astronauta", "foguete", "planeta", "alienigena", "disco-voador"]);
+    expect(per("Emojis")).toHaveLength(8);
+    expect(per("Festa junina")).toEqual(["bandeirinhas", "balao-junino", "fogueira", "chapeu-de-palha", "milho", "pipoca", "menino-caipira", "menina-caipira"]);
     for (const f of figs) {
       const ids = new Set(f.parts.map((p) => p.id));
       expect(ids.size).toBe(f.parts.length);

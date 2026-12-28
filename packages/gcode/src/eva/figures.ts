@@ -1,9 +1,11 @@
 import type { Path } from "../types.js";
 import { circle, clipLines, diff, ellipse, grow, inter, line, polygon, qcurve, roundCorners, rrect, star, stroke, union } from "./geom.js";
-import { cheeks, draft, eye, finish, happyEye, smile, type Draft } from "./kit.js";
+import { cheeks, draft, eye, finish, happyEye, kidBase, smile, type Draft } from "./kit.js";
+import { emojiFigures } from "./emojis.js";
 import { escolaFigures } from "./escola.js";
 import { espacoFigures } from "./espaco.js";
 import { fazendaFigures } from "./fazenda.js";
+import { juninaFigures } from "./junina.js";
 import { selvaFigures } from "./selva.js";
 import { marFigures } from "./mar.js";
 import type { EvaFigure } from "./types.js";
@@ -123,16 +125,6 @@ function peixe(): EvaFigure {
   return finish("peixe", "Peixe", "Fundo do mar", d);
 }
 
-/** Cabeça, orelhas, braços e mãos de criança (cor da pele trocável na interface). */
-function kidBase(d: Draft, skin: string): void {
-  d.part("bracos", "Braços e mãos", skin, 0, union(rrect(10, 74, 16, 56, 8), rrect(94, 74, 16, 56, 8), circle(18, 74, 10), circle(102, 74, 10)));
-  d.part("orelhas", "Orelhas", skin, 1, union(circle(22, 166, 9), circle(98, 166, 9)));
-  d.part("cabeca", "Cabeça e pescoço", skin, 2, union(circle(60, 166, 38), rrect(52, 124, 16, 20, 4)));
-  cheeks(d, 4, [40, 152], [80, 152], 6);
-  d.detail("cabeca", "fill", ...eye(47, 168, 5.5), ...eye(73, 168, 5.5));
-  d.detail("cabeca", "line", smile(60, 146, 18, 6));
-}
-
 function menino(): EvaFigure {
   const d = draft();
   kidBase(d, "pele-media");
@@ -161,5 +153,5 @@ function menina(): EvaFigure {
 
 /** Banco de figuras (ordem da galeria). */
 export function evaFigures(): EvaFigure[] {
-  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures()];
+  return [sol(), nuvem(), estrela(), lua(), abelha(), capivara(), sorvete(), peixe(), ...marFigures(), ...fazendaFigures(), ...selvaFigures(), menino(), menina(), ...escolaFigures(), ...espacoFigures(), ...emojiFigures(), ...juninaFigures()];
 }

@@ -15,8 +15,10 @@ Figuras para murais e painéis escolares cortadas em EVA, uma cor por peça.
 | Fazenda | vaca, porco, galinha, ovelha, pintinho |
 | Selva | leão, macaco, elefante, girafa, zebra |
 | Espaço | astronauta, foguete, planeta (anel em duas peças: atrás e na frente), alienígena, disco voador |
+| Emojis | feliz, apaixonado, risada, piscadinha, surpreso, triste, bravo, legal (de óculos) |
+| Festa junina | bandeirinhas, balão junino, fogueira, chapéu de palha, milho, pipoca, menino caipira, menina caipira |
 
-Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
+Estilo: olhos grandes com dois brilhos, bochechas rosadas, sorriso pequeno, formas arredondadas e textura gravada (ventosas, escamas, linhas da concha, nervura da alga). Fundo do mar em `eva/mar.ts`, escola em `eva/escola.ts`, fazenda em `eva/fazenda.ts`, selva em `eva/selva.ts`, espaço em `eva/espaco.ts`, emojis em `eva/emojis.ts`, festa junina em `eva/junina.ts`, as outras em `eva/figures.ts`; olhos, bochechas e cílios em `eva/kit.ts`.
 
 ## Como funciona
 
@@ -43,7 +45,7 @@ Desenhe com as formas de `eva/geom.ts` (círculo, elipse, retângulo arredondado
 
 ## Próximas fases
 
-- Mais figuras e categorias (emojis, festas juninas, datas comemorativas).
+- Mais figuras e categorias (Páscoa, Natal, Dia das Mães, aniversário).
 - Vetorizar uma imagem enviada pela pessoa, separando por cor.
 - Modelos de painel prontos (ajudantes do dia, rotina, o tempo, aniversariantes).
 - Exportar o molde em PDF para imprimir.

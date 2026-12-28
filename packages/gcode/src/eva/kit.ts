@@ -1,6 +1,6 @@
 import { boundsOfPaths, transformPaths } from "../geometry.js";
 import type { Path, Point } from "../types.js";
-import { arc, circle, diff, union, type Shape } from "./geom.js";
+import { arc, circle, diff, polygon, roundCorners, rrect, union, type Shape } from "./geom.js";
 import type { EvaCategory, EvaDetail, EvaFigure, EvaPart } from "./types.js";
 
 /** Ferramentas comuns para desenhar as figuras de EVA (rascunho, olhos, boca, bochechas). */
@@ -73,3 +73,18 @@ export function cheeks(d: Draft, order: number, a: Point, b: Point, r: number, c
   d.part("bochechas", "Bochechas", color, order, union(circle(a[0], a[1], r), circle(b[0], b[1], r)));
 }
 
+/** Cabeça, orelhas, braços e mãos de criança (cor da pele trocável na interface). */
+export function kidBase(d: Draft, skin: string): void {
+  d.part("bracos", "Braços e mãos", skin, 0, union(rrect(10, 74, 16, 56, 8), rrect(94, 74, 16, 56, 8), circle(18, 74, 10), circle(102, 74, 10)));
+  d.part("orelhas", "Orelhas", skin, 1, union(circle(22, 166, 9), circle(98, 166, 9)));
+  d.part("cabeca", "Cabeça e pescoço", skin, 2, union(circle(60, 166, 38), rrect(52, 124, 16, 20, 4)));
+  cheeks(d, 4, [40, 152], [80, 152], 6);
+  d.detail("cabeca", "fill", ...eye(47, 168, 5.5), ...eye(73, 168, 5.5));
+  d.detail("cabeca", "line", smile(60, 146, 18, 6));
+}
+
+/** Coração (cx, cy = centro, s = largura). */
+export function heart(cx: number, cy: number, s: number): Shape {
+  const r = s * 0.28;
+  return roundCorners(union(circle(cx - r * 0.95, cy + r * 0.5, r), circle(cx + r * 0.95, cy + r * 0.5, r), polygon([[cx - s * 0.5, cy + r * 0.35], [cx + s * 0.5, cy + r * 0.35], [cx, cy - s * 0.5]])), s * 0.04);
+}
