@@ -1,6 +1,6 @@
 import { boundsOfPaths, transformPaths } from "../geometry.js";
 import type { Path, Point } from "../types.js";
-import { arc, circle, diff, polygon, roundCorners, rrect, union, type Shape } from "./geom.js";
+import { arc, circle, diff, polygon, rotate, roundCorners, rrect, union, type Shape } from "./geom.js";
 import type { EvaCategory, EvaDetail, EvaFigure, EvaPart } from "./types.js";
 
 /** Ferramentas comuns para desenhar as figuras de EVA (rascunho, olhos, boca, bochechas). */
@@ -87,4 +87,10 @@ export function kidBase(d: Draft, skin: string): void {
 export function heart(cx: number, cy: number, s: number): Shape {
   const r = s * 0.28;
   return roundCorners(union(circle(cx - r * 0.95, cy + r * 0.5, r), circle(cx + r * 0.95, cy + r * 0.5, r), polygon([[cx - s * 0.5, cy + r * 0.35], [cx + s * 0.5, cy + r * 0.35], [cx, cy - s * 0.5]])), s * 0.04);
+}
+
+/** Lacinho: duas abas e o nó no meio. */
+export function bow(cx: number, cy: number, s: number, rotDeg = 0): Shape {
+  const wing = (dir: number): Shape => roundCorners(polygon([[cx, cy], [cx + dir * s, cy + s * 0.65], [cx + dir * s, cy - s * 0.65]]), s * 0.12);
+  return rotate(union(wing(-1), wing(1), circle(cx, cy, s * 0.28)), rotDeg, cx, cy);
 }

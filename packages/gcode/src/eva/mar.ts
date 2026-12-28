@@ -1,15 +1,9 @@
 import type { Path, Point } from "../types.js";
 import { circle, clipLines, cubic, diff, ellipse, grow, inter, line, mirrorX, polygon, qcurve, rotate, roundCorners, rrect, star, stroke, taper, union, type Shape } from "./geom.js";
-import { cheeks, dots, draft, eye, finish, lashes, smile } from "./kit.js";
+import { bow, cheeks, dots, draft, eye, finish, lashes, smile } from "./kit.js";
 import type { EvaFigure } from "./types.js";
 
 /** Figuras originais do fundo do mar, no estilo fofinho (olhos grandes com brilho, bochechas, formas redondas). */
-
-/** Lacinho: duas abas e o nó no meio. */
-function bow(cx: number, cy: number, s: number, rotDeg = 0): Shape {
-  const wing = (dir: number): Shape => roundCorners(polygon([[cx, cy], [cx + dir * s, cy + s * 0.65], [cx + dir * s, cy - s * 0.65]]), s * 0.12);
-  return rotate(union(wing(-1), wing(1), circle(cx, cy, s * 0.28)), rotDeg, cx, cy);
-}
 
 /** Pontos ao longo de uma linha (para ventosas e pintinhas). */
 function along(points: readonly Point[], from: number, to: number, n: number, side = 0): Point[] {
