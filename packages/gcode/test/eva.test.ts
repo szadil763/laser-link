@@ -7,8 +7,8 @@ const area = { x: 300, y: 400 };
 
 describe("figuras de EVA", () => {
   it("as figuras têm partes fechadas e detalhes ligados a partes que existem", () => {
-    expect(figs).toHaveLength(162);
-    expect(new Set(figs.map((f) => f.id)).size).toBe(162);
+    expect(figs).toHaveLength(174);
+    expect(new Set(figs.map((f) => f.id)).size).toBe(174);
     const per = (c: string) => figs.filter((f) => f.category === c).map((f) => f.id);
     expect(per("Fundo do mar")).toEqual(["peixe", "polvo", "caranguejo", "baleia", "golfinho", "estrela-do-mar", "cavalo-marinho", "tartaruga", "agua-viva", "concha", "alga"]);
     expect(per("Escola")).toEqual(["lapis", "livro", "mochila", "maca", "relogio"]);
@@ -20,6 +20,8 @@ describe("figuras de EVA", () => {
     expect(per("Dia das Mães")).toEqual(["coracao-laco", "tulipa", "vaso-de-flores", "mamae-e-filho", "envelope-coracao", "borboleta"]);
     expect(per("Dia dos Pais")).toEqual(["gravata", "camisa-gravata", "papai-e-filho", "trofeu", "caneca", "bigode-oculos"]);
     expect(per("Halloween")).toEqual(["abobora", "fantasma", "morcego", "gato-preto", "chapeu-de-bruxa", "caldeirao", "bala"]);
+    expect(per("Higiene")).toEqual(["sabonete", "pasta-de-dente", "toalha", "chuveiro", "xampu", "pente"]);
+    expect(per("Meios de comunicação")).toEqual(["celular", "telefone", "radio", "televisao", "computador", "jornal"]);
     expect(per("Corpo humano")).toEqual(["olho", "orelha", "nariz", "boca", "mao", "pe", "dente"]);
     expect(per("Sentimentos")).toEqual(["sentimento-feliz", "sentimento-triste", "sentimento-bravo", "sentimento-medo", "sentimento-surpreso", "sentimento-envergonhado", "sentimento-calmo"]);
     expect(per("Dinossauros")).toEqual(["tiranossauro", "triceratops", "pescocudo", "estegossauro", "pterossauro", "filhote-no-ovo"]);
